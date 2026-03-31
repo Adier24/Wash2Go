@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Confirmed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container confirm-container">
+        <div class="success-badge">✓ Reservation Confirmed</div>
+
+        <h1>Thank You for Booking with Wash2Go!</h1>
+
+        <p class="confirm-message">
+            Your appointment has been scheduled successfully.  
+            We appreciate your trust in our mobile carwash service.
+        </p>
+
+        <div class="summary-card">
+            <h2>Appointment Summary</h2>
+
+            <div class="summary-row">
+                <span>Customer Name</span>
+                <strong>{{ customer_name }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Phone Number</span>
+                <strong>{{ phone }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Location</span>
+                <strong>{{ location }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Date</span>
+                <strong>{{ appointment_date }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Time</span>
+                <strong>{{ appointment_time }}</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Selected Services</span>
+                <strong>{{ service_type }}</strong>
+            </div>
+
+            <div class="summary-row total-row">
+                <span>Total Price</span>
+                <strong>${{ price }}</strong>
+            </div>
+
+            {% if notes %}
+            <div class="notes-box">
+                <h3>Additional Notes</h3>
+                <p>{{ notes }}</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="meeting-message">
+            <p>
+                We’ll see you on <strong>{{ appointment_date }}</strong> at 
+                <strong>{{ appointment_time }}</strong>.
+            </p>
+            <p>
+                Thank you for choosing <strong>Wash2Go</strong>.
+            </p>
+        </div>
+
+        <div class="links">
+            <a href="/">Book Another Appointment</a>
+            <a href="/history">View Appointment History</a>
+        </div>
+    </div>
+</body>
+</html>

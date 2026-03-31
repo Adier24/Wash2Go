@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Appointment History</h1>
+
+        {% if appointments %}
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Services</th>
+                    <th>Price</th>
+                </tr>
+
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.id }}</td>
+                    <td>{{ appointment.customer_name }}</td>
+                    <td>{{ appointment.phone }}</td>
+                    <td>{{ appointment.location }}</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>{{ appointment.service_type }}</td>
+                    <td>${{ appointment.price }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No appointments registered yet.</p>
+        {% endif %}
+
+        <div class="links">
+            <a href="/">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

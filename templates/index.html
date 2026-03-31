@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wash2Go</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+    <div class="page">
+        <div class="hero">
+            <div class="hero-overlay">
+                <div class="brand-box">
+                    <h1>Wash2Go</h1>
+                    <p>Mobile carwash booking made simple</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="booking-wrapper">
+            <div class="form-card">
+                <h2>Book Your Appointment</h2>
+                <p class="subtitle">Choose your services, date, time, and location.</p>
+
+                <form action="/book" method="POST">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" name="customer_name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <input type="text" name="phone" placeholder="Enter your phone number" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Location / Address</label>
+                        <input type="text" id="location" name="location" placeholder="Click on the map to select location" required readonly>
+                    </div>
+
+                    <div class="map-box">
+                        <label>Select Location on Map</label>
+                        <div id="map"></div>
+                        <small>Click anywhere on the map to choose the service location.</small>
+                    </div>
+
+                    <div class="two-columns">
+                        <div class="input-group">
+                            <label>Select Date</label>
+                            <input type="text" id="appointment_date" name="appointment_date" placeholder="Choose a date" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Select Time</label>
+                            <input type="text" id="appointment_time" name="appointment_time" placeholder="Choose time" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Select One or More Services</label>
+
+                        <div class="service-options">
+                            <label class="service-option">
+                                <input type="checkbox" name="service_type" value="Basic Wash" data-price="25">
+                                <span>Basic Wash</span>
+                                <strong>$25</strong>
+                            </label>
+
+                            <label class="service-option">
+                                <input type="checkbox" name="service_type" value="Premium Wash" data-price="40">
+                                <span>Premium Wash</span>
+                                <strong>$40</strong>
+                            </label>
+
+                            <label class="service-option">
+                                <input type="checkbox" name="service_type" value="Interior Cleaning" data-price="35">
+                                <span>Interior Cleaning</span>
+                                <strong>$35</strong>
+                            </label>
+
+                            <label class="service-option">
+                                <input type="checkbox" name="service_type" value="Detailing Basic" data-price="60">
+                                <span>Detailing Basic</span>
+                                <strong>$60</strong>
+                            </label>
+
+                            <label class="service-option">
+                                <input type="checkbox" name="service_type" value="Quick Polish" data-price="50">
+                                <span>Quick Polish</span>
+                                <strong>$50</strong>
+                            </label>
+
+                            <label class="service-option">
+                                <input type="checkbox" name="service_type" value="Engine Wash" data-price="30">
+                                <span>Engine Wash</span>
+                                <strong>$30</strong>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="price-preview">
+                        <span>Total Price:</span>
+                        <strong id="selected_price">$0</strong>
+                    </div>
+
+                    <input type="hidden" name="price" id="price_input">
+
+                    <div class="input-group">
+                        <label>Additional Notes</label>
+                        <textarea name="notes" placeholder="Add special instructions if needed"></textarea>
+                    </div>
+
+                    <button type="submit" class="main-btn">Book Appointment</button>
+                </form>
+
+                <div class="links">
+                    <a href="/history">View Appointment History</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+        flatpickr("#appointment_date", {
+            dateFormat: "Y-m-d",
+            minDate: "today"
+        });
+
+        flatpickr("#appointment_time", {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "H:i",
+            time_24hr: false
+        });
+
+        const map = L.map('map').setView([18.2208, -66.5901], 9);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        let marker;
+
+        map.on('click', function(e) {
+            const lat = e.latlng.lat.toFixed(6);
+            const lng = e.latlng.lng.toFixed(6);
+
+            if (marker) {
+                map.removeLayer(marker);
+            }
+
+            marker = L.marker([lat, lng]).addTo(map);
+            document.getElementById("location").value = `Lat: ${lat}, Lng: ${lng}`;
+        });
+
+        const serviceCheckboxes = document.querySelectorAll('input[name="service_type"]');
+        const selectedPrice = document.getElementById("selected_price");
+        const priceInput = document.getElementById("price_input");
+
+        function updateTotalPrice() {
+            let total = 0;
+
+            serviceCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    total += parseFloat(checkbox.dataset.price);
+                }
+            });
+
+            selectedPrice.textContent = `$${total}`;
+            priceInput.value = total;
+        }
+
+        serviceCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener("change", updateTotalPrice);
+        });
+
+        document.querySelector("form").addEventListener("submit", function(e) {
+            const checkedServices = document.querySelectorAll('input[name="service_type"]:checked');
+
+            if (checkedServices.length === 0) {
+                e.preventDefault();
+                alert("Please select at least one service.");
+            }
+        });
+    </script>
+</body>
+</html>

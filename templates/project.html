@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wash2Go - Car Wash</title>
+
+    <link rel="stylesheet" href="https://bootswatch.com/5/lux/bootstrap.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+</head>
+
+<body>
+
+<div style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80'); background-size:cover; background-position:center;">
+
+<div class="container-lg">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-black">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand text-white fw-bold fs-3" href="#">
+            Wash2Go
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#inicio">Inicio</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#acerca">Servicios</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#beneficios">Beneficios</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="#contacto">Contacto</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+<section id="banner" class="py-5 text-center"
+style="background-image:url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1600&q=80'); background-size:cover; background-position:center;">
+
+    <div class="container">
+
+        <h1 class="text-light fw-bold animate__animated animate__shakeY">
+            Lavado Profesional a Domicilio
+        </h1>
+
+        <p class="text-light fs-4">
+            Lavamos tu auto donde estés
+        </p>
+
+        <a href="{{ url_for('index') }}" class="btn btn-warning mt-3 fw-bold px-4 py-2">
+            Sacar Cita
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICIOS -->
+
+<section id="acerca" class="p-5 text-center bg-white">
+    <h2 class="text-dark fw-bold mb-4">Nuestros Servicios</h2>
+
+    <div class="row g-4 align-items-stretch">
+
+        <div class="col-md-4 col-sm-12 d-flex">
+            <div class="w-100" style="display:flex; flex-direction:column;">
+                <img
+                    src="https://blogs.gomechanic.com/wp-content/uploads/2025/08/Insider-_-3.jpg"
+                    alt="Lavado interior"
+                    style="width:100%; height:260px; object-fit:cover; display:block;"
+                >
+                <div style="min-height:170px; padding:20px 10px; text-align:center;">
+                    <h5 style="margin-top:6px; margin-bottom:14px; letter-spacing:2px;">LAVADO INTERIOR</h5>
+                    <p style="margin-bottom:0;">
+                        Limpieza profunda de asientos, alfombras y paneles interiores con productos especializados.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12 d-flex">
+            <div class="w-100" style="display:flex; flex-direction:column;">
+                <img
+                    src="https://palautomotive.com/cdn/shop/articles/Exterior.webp?v=1718296804"
+                    alt="Lavado exterior"
+                    style="width:100%; height:260px; object-fit:cover; display:block;"
+                >
+                <div style="min-height:170px; padding:20px 10px; text-align:center;">
+                    <h5 style="margin-top:6px; margin-bottom:14px; letter-spacing:2px;">LAVADO EXTERIOR</h5>
+                    <p style="margin-bottom:0;">
+                        Eliminamos suciedad, polvo y contaminantes para dejar tu vehículo brillante.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 col-sm-12 d-flex">
+            <div class="w-100" style="display:flex; flex-direction:column;">
+                <img
+                    src="https://www.detailpark.com/wp-content/uploads/2020/04/pulido-2-1024x683.jpeg"
+                    alt="Pulido y detailing"
+                    style="width:100%; height:260px; object-fit:cover; display:block;"
+                >
+                <div style="min-height:170px; padding:20px 10px; text-align:center;">
+                    <h5 style="margin-top:6px; margin-bottom:14px; letter-spacing:2px;">PULIDO Y DETAILING</h5>
+                    <p style="margin-bottom:0;">
+                        Pulido profesional para restaurar brillo y eliminar marcas de la pintura.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BENEFICIOS -->
+
+<section class="py-5 bg-dark text-center">
+
+    <div class="container">
+
+        <h2 class="text-warning fw-bold mb-5">Beneficios</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="p-4 bg-black rounded shadow h-100">
+                    <h5 class="text-warning mb-3">Protección</h5>
+                    <p class="text-white">
+                        Protege la pintura del vehículo contra suciedad, salitre y contaminantes.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-4 bg-black rounded shadow h-100">
+                    <h5 class="text-warning mb-3">Limpieza Profunda</h5>
+                    <p class="text-white">
+                        Eliminamos manchas, polvo y residuos difíciles para un acabado perfecto.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-4 bg-black rounded shadow h-100">
+                    <h5 class="text-warning mb-3">Mejor Apariencia</h5>
+                    <p class="text-white">
+                        Tu auto luce brillante, limpio y como nuevo después del servicio.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-4 bg-black rounded shadow h-100">
+                    <h5 class="text-warning mb-3">Mayor Valor</h5>
+                    <p class="text-white">
+                        Un vehículo limpio y bien cuidado aumenta su valor de reventa.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-4 bg-black rounded shadow h-100">
+                    <h5 class="text-warning mb-3">Interior Fresco</h5>
+                    <p class="text-white">
+                        Eliminamos olores y suciedad para un interior limpio y agradable.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="py-5 text-center bg-white">
+
+    <div class="container">
+
+        <h2 class="text-primary fw-bold mb-5">CONTÁCTANOS</h2>
+
+        <div class="row justify-content-center text-center">
+
+            <!-- SACAR CITA -->
+            <div class="col-md-4 mx-4">
+
+                <p class="mb-4">
+                    Agenda tu lavado a domicilio y nuestro equipo llegará a tu ubicación.
+                </p>
+
+                <a href="{{ url_for('index') }}" class="btn btn-warning fw-bold px-4 py-2">
+                    AGENDAR
+                </a>
+
+            </div>
+
+            <!-- MEMBRESIA -->
+            <div class="col-md-4 mx-4">
+
+                <p class="mb-4">
+                    Planes mensuales para mantener tu vehículo limpio todo el tiempo.
+                </p>
+
+                <button class="btn btn-warning fw-bold px-4 py-2">
+                    VER PLANES
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<hr>
+
+
+<!-- FOOTER -->
+<footer>
+
+<div class="row p-5 bg-dark text-white">
+
+<div class="col">
+
+<h4 class="footer-title">Dirección</h4>
+
+<p>Arecibo, Puerto Rico</p>
+
+</div>
+
+
+<div class="col">
+
+<h4 class="footer-title">Contacto</h4>
+
+<p>Tel: 787-555-1234</p>
+<p>Email: wash2go@gmail.com</p>
+
+</div>
+
+
+<div class="col">
+
+<h4 class="footer-title">Redes</h4>
+
+<br>
+
+<a href="#" class="btn btn-primary">
+<i class="bi bi-facebook"></i> Facebook
+</a>
+
+<br><br>
+
+<a href="#" class="btn btn-primary">
+<i class="bi bi-instagram"></i> Instagram
+</a>
+
+</div>
+
+</div>
+
+</footer>
+
+</div>
+
+</div>
+
+</body>
+</html>
