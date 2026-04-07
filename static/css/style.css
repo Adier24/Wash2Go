@@ -807,22 +807,70 @@ th {
 .benefit-box{
     background:#000;
     color:white;
-    padding:12px 18px;   /* antes era más grande */
+    padding:12px 18px;
     border-radius:8px;
     font-size:15px;
-    min-height:55px;     /* reduce el tamaño del rectángulo */
+    min-height:55px;
     display:flex;
     align-items:center;
     justify-content:center;
     text-align:center;
     border:1px solid #333;
 }
-}
 
 .benefit-box p{
     margin:0;
 }
 
-  
+/* REVIEWS SECTION */
 
+#reviews{
+    background:white;
+    padding:80px 10%;
+    text-align:center;
+}
+
+.reviews-section{
+    background:white;
+}
+
+.reviews-title{
+    font-size:32px;
+    margin-bottom:40px;
+    letter-spacing:3px;
+    color:#f4a742;
+}
+
+.reviews-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.review-card{
+    background:#f7f7f7;
+    color:#333;
+    padding:25px;
+    border-radius:10px;
+    max-width:320px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.review-card p{
+    margin:15px 0;
+    font-size:15px;
+    line-height:1.5;
+}
+
+.review-card h4{
+    color:#f4a742;
+    margin-top:10px;
+}
+}
+}
+
+.stars{
+    color:#f4a742;
+    font-size:18px;
 }
