@@ -2,9 +2,6 @@
 <html lang="es">
 
 <head>
-    
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,12 +9,11 @@
     <title>Wash2Go - Car Wash</title>
 
     <link rel="stylesheet" href="https://bootswatch.com/5/lux/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
 
 </head>
 
@@ -99,7 +95,7 @@ style="background-image:url('https://images.unsplash.com/photo-1607860108855-64a
 
     <div class="row g-4 align-items-stretch">
 
-        <div class="col-md-4 col-sm-12 d-flex">
+        <div class="service-card col-md-4 col-sm-12 d-flex">
             <div class="w-100" style="display:flex; flex-direction:column;">
                 <img
                     src="https://blogs.gomechanic.com/wp-content/uploads/2025/08/Insider-_-3.jpg"
@@ -115,7 +111,7 @@ style="background-image:url('https://images.unsplash.com/photo-1607860108855-64a
             </div>
         </div>
 
-        <div class="col-md-4 col-sm-12 d-flex">
+        <div class="service-card col-md-4 col-sm-12 d-flex">
             <div class="w-100" style="display:flex; flex-direction:column;">
                 <img
                     src="https://palautomotive.com/cdn/shop/articles/Exterior.webp?v=1718296804"
@@ -131,7 +127,7 @@ style="background-image:url('https://images.unsplash.com/photo-1607860108855-64a
             </div>
         </div>
 
-        <div class="col-md-4 col-sm-12 d-flex">
+        <div class="service-card col-md-4 col-sm-12 d-flex">
             <div class="w-100" style="display:flex; flex-direction:column;">
                 <img
                     src="https://www.detailpark.com/wp-content/uploads/2020/04/pulido-2-1024x683.jpeg"
@@ -211,43 +207,37 @@ style="background-image:url('https://images.unsplash.com/photo-1607860108855-64a
 
 </section>
 
-<!-- REVIEWS DE CLIENTES -->
 
-<section id="reviews" class="reviews-section">
+<!-- ===== REVIEWS SECTION ===== -->
+<section id="reviews">
 
-    <h2 class="reviews-title">OPINIONES DE CLIENTES</h2>
+    
+    <h2>LO QUE DICEN NUESTROS CLIENTES</h2>
 
+    
     <div class="reviews-container">
 
+        
         <div class="review-card">
             <div class="stars">★★★★★</div>
-            <p>
-                Excelente servicio. Llegaron a tiempo y mi carro quedó como nuevo.
-                Muy recomendados.
-            </p>
-            <h4>- Carlos M.</h4>
+            <p>"Servicio súper rápido y cómodo. Reservé desde el celular y llegaron puntual. Mi carro quedó como nuevo."</p>
+            <h4>— Carlos M.</h4>
+        </div>
+
+        
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Me encantó la experiencia. No tuve que salir de casa y el resultado fue brutal."</p>
+            <h4>— Andrea R.</h4>
         </div>
 
         <div class="review-card">
             <div class="stars">★★★★★</div>
-            <p>
-                Muy profesionales. El interior del carro quedó impecable
-                y el olor fresco duró varios días.
-            </p>
-            <h4>- Andrea R.</h4>
-        </div>
-
-        <div class="review-card">
-            <div class="stars">★★★★★</div>
-            <p>
-                Me encantó la comodidad de que vengan a mi casa.
-                Excelente atención y servicio rápido.
-            </p>
-            <h4>- Luis P.</h4>
+            <p>"100% recomendado. Profesional, limpio y fácil de usar."</p>
+            <h4>— Luis G.</h4>
         </div>
 
     </div>
-
 </section>
 
 <!-- CONTACTO -->

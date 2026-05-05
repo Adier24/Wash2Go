@@ -1,84 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Appointment Confirmed</title>
+    <title>Cita Confirmada - Wash2Go</title>
+
+    <link rel="stylesheet" href="https://bootswatch.com/5/lux/bootstrap.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
-    <div class="container confirm-container">
-        <div class="success-badge">✓ Reservation Confirmed</div>
 
-        <h1>Thank You for Booking with Wash2Go!</h1>
+<div class="confirm-page">
 
-        <p class="confirm-message">
-            Your appointment has been scheduled successfully.  
-            We appreciate your trust in our mobile carwash service.
+    <div class="confirm-card">
+
+        <div class="success-badge">✓ Cita Confirmada</div>
+
+        <h1>¡Gracias por reservar con Wash2Go!</h1>
+
+        <p class="confirm-text">
+            Tu cita fue registrada correctamente. Nuestro equipo llegará a la ubicación seleccionada
+            el día y hora escogidos.
         </p>
 
-        <div class="summary-card">
-            <h2>Appointment Summary</h2>
+        <div class="summary-box">
+            <h2>Resumen de la Cita</h2>
 
             <div class="summary-row">
-                <span>Customer Name</span>
+                <span>Cliente</span>
                 <strong>{{ customer_name }}</strong>
             </div>
 
             <div class="summary-row">
-                <span>Phone Number</span>
+                <span>Teléfono</span>
                 <strong>{{ phone }}</strong>
             </div>
 
             <div class="summary-row">
-                <span>Location</span>
+                <span>Ubicación</span>
                 <strong>{{ location }}</strong>
             </div>
 
             <div class="summary-row">
-                <span>Date</span>
+                <span>Fecha</span>
                 <strong>{{ appointment_date }}</strong>
             </div>
 
             <div class="summary-row">
-                <span>Time</span>
+                <span>Hora</span>
                 <strong>{{ appointment_time }}</strong>
             </div>
 
             <div class="summary-row">
-                <span>Selected Services</span>
+                <span>Servicios</span>
                 <strong>{{ service_type }}</strong>
             </div>
 
             <div class="summary-row total-row">
-                <span>Total Price</span>
+                <span>Total</span>
                 <strong>${{ price }}</strong>
             </div>
 
             {% if notes %}
             <div class="notes-box">
-                <h3>Additional Notes</h3>
+                <h3>Notas adicionales</h3>
                 <p>{{ notes }}</p>
             </div>
             {% endif %}
         </div>
 
-        <div class="meeting-message">
+        <div class="final-message">
             <p>
-                We’ll see you on <strong>{{ appointment_date }}</strong> at 
+                Nos veremos el <strong>{{ appointment_date }}</strong> a las
                 <strong>{{ appointment_time }}</strong>.
             </p>
-            <p>
-                Thank you for choosing <strong>Wash2Go</strong>.
-            </p>
+            <p>Gracias por elegir <strong>Wash2Go</strong>.</p>
         </div>
 
-        <div class="links">
-            <a href="/">Book Another Appointment</a>
-            <a href="/history">View Appointment History</a>
+        <div class="confirm-buttons">
+            <a href="/" class="btn btn-warning fw-bold px-4 py-2">Reservar otra cita</a>
+            <a href="/history" class="btn btn-dark fw-bold px-4 py-2">Ver historial</a>
         </div>
+
     </div>
+
+</div>
+
 </body>
 </html>
